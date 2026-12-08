@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>火氣商鋪 FIRE ON SHOP // CYBER RAVE EDITION - 滿足你的音樂品味 DOPE YA LIFE!</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Orbitron (賽博科幻字體), Noto Sans TC, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind 賽博龐克配色與動畫設定 -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        cyber: ['"Orbitron"', '"Noto Sans TC"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#0B0719',       // 深紫夜幕黑背景
+                            surface: '#130D2B',  // 玻璃卡片基底
+                            border: '#2A1E5C',   // 霓虹暗紫邊框
+                            cyan: '#00F0FF',     // 電光青
+                            magenta: '#FF007F',  // 螢光洋紅
+                            purple: '#9D00FF',   // 霓虹紫
+                            acid: '#CCFF00',     // 酸性螢光綠
+                        }
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 15px rgba(0, 240, 255, 0.45), inset 0 0 10px rgba(0, 240, 255, 0.15)',
+                        'neon-magenta': '0 0 18px rgba(255, 0, 127, 0.5), inset 0 0 10px rgba(255, 0, 127, 0.15)',
+                        'neon-combo': '0 0 25px rgba(0, 240, 255, 0.25), 0 0 35px rgba(255, 0, 127, 0.25)',
+                    },
+                    animation: {
+                        'marquee': 'marquee 26s linear infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1', filter: 'drop-shadow(0 0 8px #00F0FF)' },
+                            '50%': { opacity: '0.7', filter: 'drop-shadow(0 0 18px #FF007F)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================
+           賽博龐克專屬視覺特效 (Glitch、掃描線、玻璃擬態)
+           ========================================== */
+        body {
+            background-color: #0B0719;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(157, 0, 255, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(255, 0, 127, 0.14) 0%, transparent 50%);
+        }
+
+        /* 全域微細 CRT 掃描線紋理 */
+        .scanlines::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            ), linear-gradient(
+                90deg,
+                rgba(255, 0, 0, 0.03),
+                rgba(0, 255, 0, 0.01),
+                rgba(0, 0, 255, 0.03)
+            );
+            background-size: 100% 3px, 6px 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* 未來科技透視網格 */
+        .cyber-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 0, 127, 0.07) 1px, transparent 1px);
+        }
+
+        /* 玻璃擬態卡片 (Glassmorphism) */
+        .glass-card {
+            background: rgba(19, 13, 43, 0.68);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 240, 255, 0.22);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.75);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.22), 0 0 12px rgba(255, 0, 127, 0.2);
+        }
+
+        /* 故障藝術文字特效 (Glitch Text) */
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.85;
+        }
+        .glitch::before {
+            color: #00F0FF;
+            z-index: -1;
+            animation: glitch-anim-1 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            color: #FF007F;
+            z-index: -2;
+            animation: glitch-anim-2 2.4s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0%, 92%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+            94% { transform: translate(-3px, 1px); clip-path: inset(15% 0 60% 0); }
+            96% { transform: translate(3px, -1px); clip-path: inset(55% 0 20% 0); }
+            98% { transform: translate(-2px, 2px); clip-path: inset(30% 0 40% 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0%, 90%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+            93% { transform: translate(3px, -2px); clip-path: inset(60% 0 10% 0); }
+            95% { transform: translate(-3px, 1px); clip-path: inset(10% 0 70% 0); }
+            97% { transform: translate(2px, 1px); clip-path: inset(40% 0 30% 0); }
+        }
+
+        /* 隱藏捲軸但保留滑動 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-cyber-bg text-slate-100 font-sans antialiased selection:bg-cyber-magenta selection:text-white overflow-x-hidden scanlines">
+
+    <!-- 頂部霓虹跑馬燈公告列 -->
+    <div class="bg-gradient-to-r from-cyber-magenta via-cyber-purple to-cyber-cyan text-white font-mono font-bold text-xs sm:text-sm py-1.5 overflow-hidden border-b border-cyber-cyan/50 shadow-neon-cyan relative z-50">
+        <div class="whitespace-nowrap flex animate-marquee w-max">
+            <span class="mx-6 tracking-wider">[SYSTEM ONLINE] ⚡ DOPE YA LIFE! 滿足你的音樂品味 — 全館消費滿 NT$1,500 享星際傳送免運優惠</span>
+            <span class="mx-6 tracking-wider">🔊 CYBER RAVE 2077 霓虹電音祭限定裝備全面解鎖，限量全息周邊補貨中！</span>
+            <span class="mx-6 tracking-wider">💿 火氣電音實驗室 FIRE ON RAVE LAB 限量雙彩膠正式開放預購</span>
+            <span class="mx-6 tracking-wider">[SYSTEM ONLINE] ⚡ DOPE YA LIFE! 滿足你的音樂品味 — 全館消費滿 NT$1,500 享星際傳送免運優惠</span>
+            <span class="mx-6 tracking-wider">🔊 CYBER RAVE 2077 霓虹電音祭限定裝備全面解鎖，限量全息周邊補貨中！</span>
+            <span class="mx-6 tracking-wider">💿 火氣電音實驗室 FIRE ON RAVE LAB 限量雙彩膠正式開放預購</span>
+        </div>
+    </div>
+
+    <!-- 1. 頂部霓虹導覽列 (Navbar) -->
+    <header class="sticky top-0 z-40 bg-cyber-bg/85 backdrop-blur-xl border-b border-cyber-cyan/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                
+                <!-- 手機版選單按鈕 -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl border border-cyber-cyan/30 text-cyber-cyan hover:bg-cyber-cyan/10 transition" aria-label="開啟選單">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+                <!-- 品牌 Glitch Logo -->
+                <a href="#" class="flex items-center gap-3 group shrink-0" onclick="resetFilters()">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-cyber-surface border border-cyber-cyan shadow-neon-cyan flex items-center justify-center relative overflow-hidden group-hover:border-cyber-magenta group-hover:shadow-neon-magenta transition-all">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-cyber-magenta/20 to-cyber-cyan/20"></div>
+                        <!-- 賽博能量火焰圖示 -->
+                        <svg class="w-6 h-6 text-cyber-cyan group-hover:text-cyber-magenta transition-colors relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-black text-lg sm:text-xl tracking-wider text-white leading-none glitch" data-text="火氣商鋪">火氣商鋪</span>
+                        <span class="font-cyber text-[10px] sm:text-xs tracking-[0.22em] text-cyber-cyan font-bold mt-1">FIRE ON SHOP // RAVE</span>
+                    </div>
+                </a>
+
+                <!-- 桌面版分類導覽 -->
+                <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2">
+                    <button onclick="selectNavCategory('all')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold text-cyber-cyan bg-cyber-cyan/10 border border-cyber-cyan/40 transition">全部商品</button>
+                    <button onclick="selectNavCategory('apparel')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-cyber-cyan hover:bg-white/5 transition">潮流服飾</button>
+                    <button onclick="selectNavCategory('music')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-cyber-cyan hover:bg-white/5 transition">黑膠音樂</button>
+                    <button onclick="selectNavCategory('gear')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-cyber-cyan hover:bg-white/5 transition">祭典裝備</button>
+                    <button onclick="selectNavCategory('limited')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-cyber-magenta hover:bg-white/5 transition flex items-center gap-1.5">
+                        <span>限量周邊</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-mono bg-cyber-magenta text-white rounded shadow-neon-magenta font-black">LTD</span>
+                    </button>
+                </nav>
+
+                <!-- 右側搜尋框與購物車按鈕 -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- 桌面版即時關鍵字搜尋框 -->
+                    <div class="hidden md:flex items-center relative">
+                        <input type="text" id="desktop-search" placeholder="搜尋全息風衣、彩膠、毛巾..." 
+                            class="w-48 xl:w-64 bg-cyber-surface/90 border border-cyber-cyan/30 text-sm text-white placeholder-slate-400 rounded-xl pl-9 pr-3 py-2 focus:outline-none focus:border-cyber-cyan focus:shadow-neon-cyan transition">
+                        <svg class="w-4 h-4 text-cyber-cyan absolute left-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+
+                    <!-- 手機版搜尋切換鈕 -->
+                    <button id="mobile-search-toggle" class="md:hidden p-2.5 rounded-xl bg-cyber-surface border border-cyber-cyan/30 text-cyber-cyan hover:shadow-neon-cyan transition" aria-label="搜尋">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- 購物車按鈕 (含霓虹數量徽章) -->
+                    <button id="open-cart-btn" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-cyber-surface hover:bg-cyber-magenta/15 border border-cyber-magenta/50 hover:border-cyber-magenta text-white flex items-center gap-2 shadow-neon-magenta transition group">
+                        <svg class="w-5 h-5 text-cyber-magenta group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span class="hidden sm:inline text-sm font-bold tracking-wide">購物車</span>
+                        <span id="cart-badge" class="bg-cyber-cyan text-cyber-bg font-mono text-xs font-black px-2 py-0.5 rounded-full min-w-[22px] text-center shadow-neon-cyan">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 手機版展開搜尋框 -->
+            <div id="mobile-search-bar" class="hidden md:hidden pb-3">
+                <div class="relative">
+                    <input type="text" id="mobile-search" placeholder="輸入賽博裝備或關鍵字..." 
+                        class="w-full bg-cyber-surface border border-cyber-cyan/40 text-sm text-white placeholder-slate-400 rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:border-cyber-cyan">
+                    <svg class="w-4 h-4 text-cyber-cyan absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-nav-drawer" class="hidden lg:hidden bg-cyber-surface/95 backdrop-blur-xl border-b border-cyber-cyan/30 px-4 pt-2 pb-4 space-y-1.5">
+            <button onclick="selectNavCategory('all'); toggleMobileMenu()" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-cyber-cyan bg-cyber-cyan/10">全部商品</button>
+            <button onclick="selectNavCategory('apparel'); toggleMobileMenu()" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5">潮流服飾</button>
+            <button onclick="selectNavCategory('music'); toggleMobileMenu()" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5">黑膠音樂</button>
+            <button onclick="selectNavCategory('gear'); toggleMobileMenu()" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5">祭典裝備</button>
+            <button onclick="selectNavCategory('limited'); toggleMobileMenu()" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-cyber-magenta hover:bg-white/5">限量周邊 ⚡</button>
+        </div>
+    </header>
+
+    <!-- 2. Hero 主視覺區塊 (賽博龐克舞台燈光氛圍 + Glitch 主標語) -->
+    <section class="relative overflow-hidden border-b border-cyber-cyan/25 cyber-grid">
+        <!-- 舞台雷射光束與霓虹光暈 -->
+        <div class="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-cyber-cyan/15 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute -bottom-32 right-1/4 w-[500px] h-[500px] bg-cyber-magenta/20 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- 左側動態 Glitch 主標語 -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cyber-surface/90 border border-cyber-cyan/50 text-cyber-cyan font-mono text-xs sm:text-sm font-bold tracking-widest shadow-neon-cyan">
+                        <span class="w-2 h-2 rounded-full bg-cyber-magenta animate-ping"></span>
+                        <span>NEON RAVE FESTIVAL // PROTOCOL 2077</span>
+                    </div>
+
+                    <h1 class="font-cyber text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.08]">
+                        <span class="glitch block" data-text="DOPE YA LIFE!">DOPE YA LIFE!</span>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-white to-cyber-magenta font-sans text-3xl sm:text-5xl lg:text-[54px] mt-3 block drop-shadow-[0_0_15px_rgba(0,240,255,0.4)]">
+                            滿足你的音樂品味
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        歡迎進入<span class="text-cyber-cyan font-bold">火氣商鋪 FIRE ON SHOP</span> 賽博電音特區。集結全息機能服飾、螢光雷射應援裝備與限量霓虹彩膠唱片，在低音重拍與雷射光束中釋放最純粹的龐克靈魂。
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#shop-section" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyber-magenta to-cyber-purple hover:from-cyber-cyan hover:to-blue-600 text-white hover:text-cyber-bg font-black text-base tracking-wider shadow-neon-magenta hover:shadow-neon-cyan transition-all duration-300 flex items-center justify-center gap-2.5 group">
+                            <span>一鍵探索裝備 EXPLORE</span>
+                            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+                        <button onclick="selectNavCategory('limited'); document.getElementById('shop-section').scrollIntoView({behavior: 'smooth'})" 
+                            class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-cyber-cyan hover:text-white font-bold text-base tracking-wide transition-all">
+                            查看限量空投 DROP
+                        </button>
+                    </div>
+
+                    <!-- 賽博數據面板 -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cyber-cyan/20 max-w-lg mx-auto lg:mx-0 font-mono">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-cyber-cyan">240 BPM</div>
+                            <div class="text-xs text-slate-400 font-sans mt-0.5">高頻電音能量注入</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-cyber-magenta">NT$1,500</div>
+                            <div class="text-xs text-slate-400 font-sans mt-0.5">全館滿額免運傳送</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-white">HOLO-TECH</div>
+                            <div class="text-xs text-slate-400 font-sans mt-0.5">夜光與雷射反光工藝</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側賽博全息黑膠音響裝置視覺 -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-magenta rounded-3xl blur opacity-40 animate-pulse-glow"></div>
+                        
+                        <div class="relative glass-card rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden">
+                            <!-- 頂部狀態列 -->
+                            <div class="flex justify-between items-center mb-5 font-mono text-xs">
+                                <span class="px-2.5 py-1 rounded bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/40 font-bold">● LIVE DECK // 01</span>
+                                <span class="text-cyber-magenta font-bold">FREQ: 432Hz</span>
+                            </div>
+
+                            <!-- 霓虹全息黑膠轉盤 -->
+                            <div class="relative h-60 sm:h-64 rounded-2xl bg-[#070412] border border-cyber-cyan/30 flex items-center justify-center overflow-hidden group">
+                                <!-- 背景音波環 -->
+                                <div class="absolute w-56 h-56 rounded-full border border-cyber-magenta/30 animate-ping opacity-20"></div>
+                                
+                                <!-- 旋轉霓虹彩膠 -->
+                                <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-tr from-cyber-cyan via-cyber-purple to-cyber-magenta p-1 shadow-neon-combo animate-spin-slow">
+                                    <div class="w-full h-full rounded-full bg-[#0D0822] flex items-center justify-center relative">
+                                        <div class="absolute inset-3 rounded-full border border-cyber-cyan/30"></div>
+                                        <div class="absolute inset-6 rounded-full border border-cyber-magenta/30"></div>
+                                        <div class="absolute inset-9 rounded-full border border-cyber-cyan/30"></div>
+                                        <!-- 中心圓標 -->
+                                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyber-cyan to-cyber-magenta flex flex-col items-center justify-center text-cyber-bg font-cyber shadow-lg">
+                                            <span class="text-[9px] font-black tracking-widest">FIRE ON</span>
+                                            <div class="w-2.5 h-2.5 rounded-full bg-cyber-bg my-0.5"></div>
+                                            <span class="text-[8px] font-bold">RAVE LP</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 浮動全息標籤 -->
+                                <div class="absolute bottom-3 left-3 bg-cyber-bg/90 border border-cyber-cyan/50 text-cyber-cyan font-mono text-[11px] px-3 py-1 rounded-lg">
+                                    UV REACTIVE // 夜光顯影
+                                </div>
+                            </div>
+
+                            <div class="mt-6 flex items-center justify-between gap-3">
+                                <div>
+                                    <p class="text-xs font-mono text-cyber-cyan">FEATURED ARTIFACT</p>
+                                    <p class="text-lg font-black text-white mt-0.5">霓虹電音限量雙彩膠套組</p>
+                                </div>
+                                <button onclick="openProductModal(1)" class="px-4 py-2.5 rounded-xl bg-cyber-cyan hover:bg-white text-cyber-bg font-black text-sm shadow-neon-cyan transition-all shrink-0">
+                                    檢視規格
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 商品篩選與排序列 + 4. 商品網格展示 -->
+    <main id="shop-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+        
+        <!-- 區塊標題 -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <div class="flex items-center gap-2 text-cyber-cyan font-mono font-bold text-xs sm:text-sm tracking-widest uppercase">
+                    <span>// CYBER RAVE MERCHANDISE DATABASE</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1 tracking-wide">
+                    火氣霓虹祭典裝備庫
+                </h2>
+            </div>
+            <p class="text-sm font-mono text-slate-400">
+                DETECTED ITEMS: <span id="product-count" class="text-cyber-cyan font-bold text-base">10</span> UNITS
+            </p>
+        </div>
+
+        <!-- 篩選按鈕與價格排序列 -->
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4 mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+            
+            <!-- 分類標籤按鈕群 -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" id="category-tabs">
+                <button data-cat="all" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap bg-cyber-cyan text-cyber-bg shadow-neon-cyan transition">
+                    全部商品
+                </button>
+                <button data-cat="apparel" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap bg-cyber-bg/70 border border-cyber-cyan/25 text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan transition">
+                    潮流服飾
+                </button>
+                <button data-cat="music" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap bg-cyber-bg/70 border border-cyber-cyan/25 text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan transition">
+                    黑膠音樂
+                </button>
+                <button data-cat="gear" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap bg-cyber-bg/70 border border-cyber-cyan/25 text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan transition">
+                    祭典裝備
+                </button>
+                <button data-cat="limited" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap bg-cyber-bg/70 border border-cyber-magenta/40 text-cyber-magenta hover:bg-cyber-magenta hover:text-white transition">
+                    限量周邊 ⚡
+                </button>
+            </div>
+
+            <!-- 價格排序選單 -->
+            <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-cyber-cyan/20">
+                <label for="sort-select" class="text-xs sm:text-sm font-mono text-slate-400 whitespace-nowrap">SORT BY //</label>
+                <select id="sort-select" class="bg-cyber-bg border border-cyber-cyan/40 text-white text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-cyber-cyan focus:shadow-neon-cyan cursor-pointer">
+                    <option value="featured">預設推薦排序</option>
+                    <option value="price-asc">價格：由低到高</option>
+                    <option value="price-desc">價格：由高到低</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 商品卡片網格 -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- 由 JavaScript 動態生成賽博玻璃擬態商品卡 -->
+        </div>
+
+        <!-- 查無商品時的空狀態 -->
+        <div id="empty-state" class="hidden py-20 text-center glass-card rounded-3xl">
+            <div class="w-16 h-16 mx-auto bg-cyber-bg border border-cyber-magenta/50 rounded-2xl flex items-center justify-center text-cyber-magenta mb-4 shadow-neon-magenta">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-black text-white font-cyber">ERROR 404 // 找不到對應裝備</h3>
+            <p class="text-slate-400 text-sm mt-2 mb-6">資料庫中沒有符合該關鍵字的單品，請重設搜尋條件。</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-cyber-cyan text-cyber-bg font-black text-sm shadow-neon-cyan transition">
+                重設篩選系統
+            </button>
+        </div>
+    </main>
+
+    <!-- 賽博機能特色橫幅 -->
+    <section class="border-y border-cyber-cyan/20 bg-cyber-surface/40 py-14 sm:py-16 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 sm:p-7 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-cyber-cyan/15 border border-cyber-cyan/50 text-cyber-cyan flex items-center justify-center mb-4 shadow-neon-cyan">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-black text-white mb-2">UV 螢光與雷射反光科技</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        專為夜間電音祭舞台打造，在黑光燈（UV Light）與閃光燈照射下展現高飽和霓虹視覺衝擊。
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 sm:p-7 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-cyber-magenta/15 border border-cyber-magenta/50 text-cyber-magenta flex items-center justify-center mb-4 shadow-neon-magenta">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-black text-white mb-2">獨立龐克 × 電子混種美學</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        打破曲風邊界，將火氣音樂的現場熱血與合成器浪潮融合，每件單品皆附獨立防偽序號標。
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 sm:p-7 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-cyber-purple/20 border border-cyber-purple/60 text-purple-300 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-black text-white mb-2">滿 NT$1,500 極速免運</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        全館現貨 48 小時內快速出貨，黑膠唱片採用防震氣柱裝箱，完整守護你的音樂收藏。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 Footer -->
+    <footer class="bg-[#070412] pt-14 pb-10 border-t border-cyber-cyan/20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-cyber-cyan/15">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-cyber-surface border border-cyber-cyan flex items-center justify-center shadow-neon-cyan">
+                            <span class="font-cyber font-black text-cyber-cyan text-sm">FO</span>
+                        </div>
+                        <span class="font-black text-lg text-white tracking-wider">火氣商鋪 FIRE ON SHOP</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        DOPE YA LIFE! 滿足你的音樂品味。<br>
+                        從地下龐克現場到霓虹電音派對，用聲音與穿搭定義你的未來態度。
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2.5">
+                    <h4 class="text-xs font-mono font-bold text-cyber-cyan uppercase tracking-widest">NAVIGATION</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><button onclick="selectNavCategory('all'); window.scrollTo({top: 500, behavior: 'smooth'})" class="hover:text-cyber-cyan transition">全部電音周邊</button></li>
+                        <li><button onclick="selectNavCategory('apparel'); window.scrollTo({top: 500, behavior: 'smooth'})" class="hover:text-cyber-cyan transition">全息潮流服飾</button></li>
+                        <li><button onclick="selectNavCategory('music'); window.scrollTo({top: 500, behavior: 'smooth'})" class="hover:text-cyber-cyan transition">限量彩膠唱片</button></li>
+                        <li><button onclick="selectNavCategory('gear'); window.scrollTo({top: 500, behavior: 'smooth'})" class="hover:text-cyber-cyan transition">祭典夜光裝備</button></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-xs font-mono font-bold text-cyber-magenta uppercase tracking-widest">JOIN THE RAVE NETWORK</h4>
+                    <p class="text-xs text-slate-400">訂閱電子訊號，搶先解鎖 Secret Rave 秘密派對門票與限量周邊折扣碼。</p>
+                    <form id="newsletter-form" class="flex gap-2">
+                        <input type="email" required placeholder="ENTER YOUR EMAIL..." 
+                            class="flex-1 bg-cyber-surface border border-cyber-cyan/35 text-sm text-white placeholder-slate-500 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-cyber-cyan">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-cyber-cyan text-cyber-bg font-black text-xs tracking-wider shadow-neon-cyan hover:bg-white transition">
+                            連線訂閱
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+                <p>© 2026 FIRE ON MUSIC CO., LTD. // CYBER RAVE EDITION.</p>
+                <p class="text-cyber-cyan/70">SYSTEM STATUS: OPTIMAL // DOPE YA LIFE!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         商品詳情 Modal 彈窗 (尺寸選擇 + 數量調整)
+         ========================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#05030C]/85 backdrop-blur-md">
+        <div class="glass-card border-cyber-cyan/60 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-neon-combo relative">
+            <!-- 關閉按鈕 -->
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-xl bg-cyber-bg/90 border border-cyber-magenta/50 text-cyber-magenta hover:bg-cyber-magenta hover:text-white flex items-center justify-center transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div id="modal-content" class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 sm:p-8">
+                <!-- 由 JS 動態填入 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         購物車側邊欄 Drawer (滿 NT$1,500 發光進度條 + 結帳動畫)
+         ========================================== -->
+    <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-[#05030C]/80 backdrop-blur-xs transition-opacity" onclick="closeCart()"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full sm:w-[440px] bg-[#0E0922] border-l border-cyber-cyan/40 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- 購物車標題列 -->
+        <div class="p-5 border-b border-cyber-cyan/25 flex items-center justify-between bg-cyber-surface/60">
+            <div class="flex items-center gap-2.5">
+                <h3 class="text-lg font-black text-white tracking-wide">裝備補給艙</h3>
+                <span id="drawer-cart-count" class="px-2.5 py-0.5 text-xs font-mono font-bold bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/40 rounded-full">0 ITEMS</span>
+            </div>
+            <button onclick="closeCart()" class="p-2 rounded-xl text-slate-400 hover:text-cyber-magenta hover:bg-white/5 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 滿 NT$1,500 免運動態發光進度條 -->
+        <div class="px-5 py-4 bg-cyber-bg border-b border-cyber-cyan/20">
+            <div class="flex items-center justify-between text-xs mb-2">
+                <span id="shipping-msg" class="text-slate-200 font-medium">再消費 <span class="text-cyber-cyan font-bold">NT$1,500</span> 即可解鎖免運傳送！</span>
+                <span id="shipping-percent" class="text-cyber-magenta font-mono font-extrabold">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-cyber-surface rounded-full overflow-hidden border border-cyber-cyan/25 p-0.5">
+                <div id="shipping-bar" class="h-full bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-magenta rounded-full transition-all duration-500 shadow-neon-cyan" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- 購物車商品清單 -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+            <!-- 動態渲染 -->
+        </div>
+
+        <!-- 購物車底部結算區 -->
+        <div id="cart-footer" class="p-5 bg-cyber-surface/90 border-t border-cyber-cyan/30 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-400">
+                    <span>裝備小計</span>
+                    <span id="cart-subtotal" class="text-white font-mono font-bold">NT$0</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                    <span>星際物流運費</span>
+                    <span id="cart-shipping-fee" class="text-slate-300 font-mono">NT$80</span>
+                </div>
+                <div class="flex justify-between text-base font-black text-white pt-2.5 border-t border-cyber-cyan/20">
+                    <span>總計金額</span>
+                    <span id="cart-total" class="text-cyber-cyan text-2xl font-cyber drop-shadow-[0_0_8px_rgba(0,240,255,0.6)]">NT$0</span>
+                </div>
+            </div>
+
+            <button id="checkout-btn" onclick="openCheckoutModal()" disabled
+                class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyber-cyan to-blue-500 hover:from-cyber-magenta hover:to-cyber-purple disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-600 disabled:shadow-none disabled:cursor-not-allowed text-cyber-bg hover:text-white font-black text-base tracking-wider shadow-neon-cyan transition-all">
+                啟動結帳程序 CHECKOUT
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==========================================
+         結帳與訂單完成動畫彈窗 (Checkout Modal)
+         ========================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#05030C]/85 backdrop-blur-md">
+        <div class="glass-card border-cyber-magenta/60 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-neon-magenta relative overflow-hidden">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- 填寫表單畫面 -->
+            <div id="checkout-form-view">
+                <span class="text-xs font-mono font-bold text-cyber-cyan tracking-widest uppercase">// SECURE TRANSMISSION</span>
+                <h3 class="text-2xl font-black text-white mt-1 mb-5">確認傳送座標與付款方式</h3>
+
+                <form id="checkout-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">收件人代號 / 姓名 *</label>
+                        <input type="text" required placeholder="例如：陳賽博" class="w-full bg-cyber-bg border border-cyber-cyan/35 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyber-cyan">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">通訊手機 *</label>
+                            <input type="tel" required placeholder="0988-207-700" class="w-full bg-cyber-bg border border-cyber-cyan/35 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyber-cyan">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">配送通道 *</label>
+                            <select class="w-full bg-cyber-bg border border-cyber-cyan/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyber-cyan">
+                                <option>7-11 超商取貨</option>
+                                <option>全家便利商店取貨</option>
+                                <option>黑貓極速宅配</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">目的地地址 / 門市店名 *</label>
+                        <input type="text" required placeholder="請輸入完整配送地址或超商門市" class="w-full bg-cyber-bg border border-cyber-cyan/35 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyber-cyan">
+                    </div>
+
+                    <div class="pt-3 border-t border-cyber-cyan/20 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">應付總額</span>
+                            <span id="checkout-modal-total" class="text-2xl font-black text-cyber-cyan font-cyber">NT$0</span>
+                        </div>
+                        <button type="submit" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyber-magenta to-cyber-purple hover:from-cyber-cyan hover:to-blue-500 text-white hover:text-cyber-bg font-black text-sm shadow-neon-magenta transition-all">
+                            確認傳送訂單 ⚡
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 模擬訂單完成動畫畫面 -->
+            <div id="checkout-success-view" class="hidden text-center py-6 space-y-5">
+                <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full bg-cyber-cyan/30 animate-ping"></div>
+                    <div class="relative w-16 h-16 rounded-full bg-cyber-bg border-2 border-cyber-cyan text-cyber-cyan flex items-center justify-center shadow-neon-cyan">
+                        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-xs font-mono text-cyber-magenta font-bold tracking-widest">TRANSMISSION COMPLETE</span>
+                    <h3 class="text-2xl font-black text-white mt-1">訂單傳輸成功！準備開趴！</h3>
+                </div>
+                <p class="text-sm text-slate-300 max-w-sm mx-auto leading-relaxed bg-cyber-bg/80 border border-cyber-cyan/25 rounded-2xl p-4">
+                    追蹤代碼：<span id="order-number" class="text-cyber-cyan font-mono font-bold">#RAVE-2077</span><br>
+                    你的賽博電音裝備已進入打包程序，我們舞台前排見！
+                </p>
+                <div class="pt-2">
+                    <button onclick="finishOrderAndClose()" class="px-8 py-3 rounded-xl bg-cyber-cyan text-cyber-bg font-black text-sm shadow-neon-cyan hover:bg-white transition">
+                        返回火氣商鋪
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 浮動霓虹 Toast 提示 -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==========================================
+         JavaScript 互動與狀態邏輯
+         ========================================== -->
+    <script>
+        // 1. 賽博龐克 × 霓虹電音祭 商品資料庫
+        const products = [
+            {
+                id: 1,
+                name: "霓虹電音限量雙彩膠《CYBER FIRE 2077》",
+                category: "music",
+                categoryLabel: "黑膠音樂",
+                isLimited: true,
+                badge: "限量",
+                badgeType: "magenta",
+                price: 1780,
+                originalPrice: 1980,
+                hasSizes: false,
+                sizes: ["180g 霓虹雙彩膠"],
+                description: "火氣電音實驗室年度鉅獻！採用電光青與螢光洋紅雙色透明彩膠壓製，收錄 10 首重拍電子龐克混音曲目，附贈 UV 夜光海報與數位下載卡。",
+                visualType: "vinyl"
+            },
+            {
+                id: 2,
+                name: "賽博全息機能連帽風衣外套",
+                category: "apparel",
+                categoryLabel: "潮流服飾",
+                isLimited: true,
+                badge: "限量",
+                badgeType: "magenta",
+                price: 2680,
+                originalPrice: 3180,
+                hasSizes: true,
+                sizes: ["S", "M", "L", "XL"],
+                description: "採用高密度防風防潑水科技布料，接縫處嵌入雷射全息反光飾條，在電音祭雷射燈光下自動折射七彩霓虹光澤，胸前配備戰術磁吸扣具。",
+                visualType: "jacket"
+            },
+            {
+                id: 3,
+                name: "螢光雷射應援運動毛巾 // RAVE EDITION",
+                category: "gear",
+                categoryLabel: "祭典裝備",
+                isLimited: false,
+                badge: "熱銷",
+                badgeType: "cyan",
+                price: 480,
+                originalPrice: 550,
+                hasSizes: false,
+                sizes: ["110 x 22 cm"],
+                description: "特殊 UV 螢光紗線織造，在舞台紫光燈照射下會發出耀眼電光青與洋紅光芒！超強吸汗速乾材質，全場高舉甩動最吸睛。",
+                visualType: "towel"
+            },
+            {
+                id: 4,
+                name: "電子龐克圖騰重磅寬版短 TEE",
+                category: "apparel",
+                categoryLabel: "潮流服飾",
+                isLimited: false,
+                badge: "熱銷",
+                badgeType: "cyan",
+                price: 1180,
+                originalPrice: 1380,
+                hasSizes: true,
+                sizes: ["S", "M", "L", "XL"],
+                description: "320g 重磅純棉落肩版型，胸前印有 Glitch 故障藝術火焰標誌，背後為賽博龐克聲波圖騰，兼具街頭寬鬆感與透氣舒適度。",
+                visualType: "tshirt"
+            },
+            {
+                id: 5,
+                name: "夜光音樂祭防潑水戰術斜背包",
+                category: "gear",
+                categoryLabel: "祭典裝備",
+                isLimited: false,
+                badge: "新品",
+                badgeType: "purple",
+                price: 1280,
+                originalPrice: 1480,
+                hasSizes: false,
+                sizes: ["單一尺寸"],
+                description: "專為 Rave 派對設計的多層收納胸包，正面拉鍊與品牌織標採用蓄光夜光材質，夜間人群中依然一眼辨識，可輕鬆放入水瓶與行動電源。",
+                visualType: "bag"
+            },
+            {
+                id: 6,
+                name: "未來主義電鍍金屬徽章組 (6入)",
+                category: "limited",
+                categoryLabel: "限量周邊",
+                isLimited: true,
+                badge: "限量",
+                badgeType: "magenta",
+                price: 420,
+                originalPrice: null,
+                hasSizes: false,
+                sizes: ["6入精裝盒"],
+                description: "高質感幻彩電鍍鋅合金材質，包含賽博火焰、聲波骷髏、DOPE YA LIFE 故障字體等 6 款別針，為外套與背包增添未來科技細節。",
+                visualType: "pins"
+            },
+            {
+                id: 7,
+                name: "FIRE ON 霓虹聲波發光 LED 手環組",
+                category: "gear",
+                categoryLabel: "祭典裝備",
+                isLimited: false,
+                badge: "新品",
+                badgeType: "purple",
+                price: 350,
+                originalPrice: 420,
+                hasSizes: false,
+                sizes: ["雙入組 (青+洋紅)"],
+                description: "內建高靈敏度聲控晶片，會隨著現場重低音節拍同步閃爍電光青與螢光洋紅光芒！可替換電池設計，陪你征戰每一場音樂祭。",
+                visualType: "wristband"
+            },
+            {
+                id: 8,
+                name: "《合成器龐克現場》限定透明卡帶專輯",
+                category: "music",
+                categoryLabel: "黑膠音樂",
+                isLimited: true,
+                badge: "限量",
+                badgeType: "magenta",
+                price: 650,
+                originalPrice: null,
+                hasSizes: false,
+                sizes: ["螢光粉透明卡帶"],
+                description: "復古未來主義必收載體！螢光洋紅半透明卡帶殼搭配金屬質感歌詞卡，完整收錄火氣音樂電音特別場未公開 Live 音源。",
+                visualType: "cassette"
+            },
+            {
+                id: 9,
+                name: "賽博龐克反光機能漁夫帽",
+                category: "apparel",
+                categoryLabel: "潮流服飾",
+                isLimited: false,
+                badge: "新品",
+                badgeType: "purple",
+                price: 880,
+                originalPrice: 980,
+                hasSizes: false,
+                sizes: ["FREE (附防風抽繩)"],
+                description: "帽身融入銀灰高亮度反光紗線，夜間遇光即刻閃耀科技光芒，附可拆式防風下巴抽繩，戶外音樂祭抗風遮陽首選。",
+                visualType: "hat"
+            },
+            {
+                id: 10,
+                name: "DOPE YA LIFE 全息雷射貼紙與掛繩套組",
+                category: "limited",
+                categoryLabel: "限量周邊",
+                isLimited: false,
+                badge: "熱銷",
+                badgeType: "cyan",
+                price: 320,
+                originalPrice: 390,
+                hasSizes: false,
+                sizes: ["單一尺寸"],
+                description: "包含高強度織帶手機掛繩與 10 張雷射全息防水貼紙，雙面印刷霓虹標語，讓你雙手徹底解放、盡情隨節奏跳動！",
+                visualType: "lanyard"
+            }
+        ];
+
+        // 2. 狀態管理
+        let currentCategory = 'all';
+        let currentSort = 'featured';
+        let searchQuery = '';
+        let cart = []; // { productId, size, quantity }
+        const FREE_SHIPPING_THRESHOLD = 1500;
+        const SHIPPING_FEE = 80;
+
+        // 3. 賽博龐克商品視覺 SVG 生成器 (免外部圖片依賴、永不破圖)
+        function getProductArtwork(product) {
+            switch (product.visualType) {
+                case 'vinyl':
+                    return `
+                        <div class="relative w-36 h-36 flex items-center justify-center group-hover:rotate-12 transition-transform duration-500">
+                            <div class="w-26 h-26 w-[104px] h-[104px] bg-[#140C2E] border border-cyber-cyan/60 rounded-lg p-2.5 flex flex-col justify-between z-10 -ml-6 shadow-neon-cyan">
+                                <span class="font-mono text-[8px] text-cyber-cyan font-bold">FIRE ON // 2077</span>
+                                <span class="text-xs font-black text-white leading-tight">CYBER<br>RAVE LP</span>
+                                <span class="font-mono text-[7px] text-cyber-magenta">LIMITED 2LP</span>
+                            </div>
+                            <div class="w-[104px] h-[104px] rounded-full bg-gradient-to-tr from-cyber-cyan via-purple-600 to-cyber-magenta p-1 -ml-9 shadow-neon-magenta flex items-center justify-center">
+                                <div class="w-full h-full rounded-full bg-[#090517] flex items-center justify-center">
+                                    <div class="w-8 h-8 rounded-full bg-cyber-cyan flex items-center justify-center">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-cyber-bg"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                case 'jacket':
+                    return `
+                        <div class="relative w-36 h-36 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <svg class="w-full h-full text-[#181038] drop-shadow-[0_0_12px_rgba(0,240,255,0.45)]" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M35 12 Q50 5 65 12 L74 20 L94 35 L84 49 L73 41 L73 88 L27 88 L27 41 L16 49 L6 35 L26 20 Z" stroke="#00F0FF" stroke-width="1.8"/>
+                                <line x1="50" y1="18" x2="50" y2="88" stroke="#FF007F" stroke-width="1.5"/>
+                            </svg>
+                            <div class="absolute top-11 left-9 px-1.5 py-0.5 bg-cyber-cyan text-cyber-bg font-mono text-[8px] font-black rounded">HOLO</div>
+                        </div>`;
+                case 'towel':
+                    return `
+                        <div class="relative w-40 h-36 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-36 h-14 bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-magenta p-[2px] rounded-lg rotate-[-6deg] shadow-neon-combo">
+                                <div class="w-full h-full bg-[#0B0719] rounded-md flex items-center justify-center px-2">
+                                    <span class="font-cyber text-[10px] font-black text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-cyber-magenta tracking-wider">FIRE ON RAVE // UV</span>
+                                </div>
+                            </div>
+                        </div>`;
+                case 'tshirt':
+                    return `
+                        <div class="relative w-36 h-36 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <svg class="w-full h-full text-[#150E30] drop-shadow-[0_0_10px_rgba(255,0,127,0.4)]" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M28 15 L40 15 Q50 23 60 15 L72 15 L92 30 L82 44 L72 37 L72 86 L28 86 L28 37 L18 44 L8 30 Z" stroke="#FF007F" stroke-width="1.6"/>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pt-2">
+                                <span class="font-cyber text-[10px] font-black text-cyber-cyan tracking-widest drop-shadow-[0_0_5px_#00F0FF]">DOPE YA</span>
+                                <span class="font-cyber text-[10px] font-black text-cyber-magenta tracking-widest">LIFE!</span>
+                            </div>
+                        </div>`;
+                case 'bag':
+                    return `
+                        <div class="relative w-36 h-36 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-28 h-24 bg-[#140D2E] border-2 border-cyber-cyan rounded-2xl p-2.5 flex flex-col justify-between shadow-neon-cyan">
+                                <div class="w-full h-6 bg-cyber-bg rounded-lg border border-cyber-magenta/60 flex items-center justify-between px-2">
+                                    <span class="font-mono text-[8px] text-cyber-cyan font-bold">GLOW-PACK</span>
+                                    <span class="w-2 h-2 rounded-full bg-cyber-magenta"></span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="px-1.5 py-0.5 bg-cyber-magenta text-white font-mono text-[8px] font-bold rounded">FIRE ON</span>
+                                    <span class="font-mono text-[8px] text-cyber-cyan">IPX5</span>
+                                </div>
+                            </div>
+                        </div>`;
+                case 'pins':
+                    return `
+                        <div class="relative w-36 h-36 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyber-cyan to-blue-600 flex items-center justify-center text-cyber-bg font-cyber font-black text-xs shadow-neon-cyan rotate-[-8deg]">FO</div>
+                                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-cyber-magenta to-purple-600 flex items-center justify-center text-white font-mono font-black text-[10px] shadow-neon-magenta rotate-[8deg]">2077</div>
+                                <div class="w-11 h-11 rounded-full border-2 border-cyber-cyan bg-cyber-bg flex items-center justify-center text-cyber-cyan font-mono text-[9px] font-bold">RAVE</div>
+                                <div class="w-11 h-11 rounded-xl border-2 border-cyber-magenta bg-cyber-bg flex items-center justify-center text-cyber-magenta font-cyber text-[9px] font-bold">⚡</div>
+                            </div>
+                        </div>`;
+                case 'wristband':
+                    return `
+                        <div class="relative w-36 h-36 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <div class="relative w-28 h-28 flex items-center justify-center">
+                                <div class="w-24 h-24 rounded-full border-4 border-cyber-cyan shadow-neon-cyan absolute -translate-x-2 -translate-y-1"></div>
+                                <div class="w-24 h-24 rounded-full border-4 border-cyber-magenta shadow-neon-magenta absolute translate-x-2 translate-y-1"></div>
+                                <span class="font-mono text-[10px] font-black text-white bg-cyber-bg/90 px-2 py-0.5 rounded border border-white/20 z-10">LED SYNC</span>
+                            </div>
+                        </div>`;
+                case 'cassette':
+                    return `
+                        <div class="relative w-36 h-36 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-32 h-20 rounded-xl bg-cyber-magenta/20 border-2 border-cyber-magenta shadow-neon-magenta p-2.5 flex flex-col justify-between">
+                                <div class="bg-cyber-cyan/90 text-cyber-bg font-mono text-[8px] font-black px-2 py-0.5 rounded flex justify-between">
+                                    <span>SIDE A</span>
+                                    <span>SYNTH PUNK</span>
+                                </div>
+                                <div class="flex justify-around items-center px-3">
+                                    <div class="w-6 h-6 rounded-full border-2 border-white flex items-center justify-center"><div class="w-2 h-2 bg-cyber-cyan rounded-full"></div></div>
+                                    <div class="w-8 h-3 bg-cyber-bg border border-cyber-cyan/50 rounded-xs"></div>
+                                    <div class="w-6 h-6 rounded-full border-2 border-white flex items-center justify-center"><div class="w-2 h-2 bg-cyber-cyan rounded-full"></div></div>
+                                </div>
+                            </div>
+                        </div>`;
+                case 'hat':
+                    return `
+                        <div class="relative w-36 h-36 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <svg class="w-32 h-32 text-[#1A133B] drop-shadow-[0_0_10px_rgba(0,240,255,0.4)]" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M26 52 L32 28 L68 28 L74 52 Z" stroke="#00F0FF" stroke-width="1.8"/>
+                                <path d="M14 56 Q50 66 86 56 L78 50 Q50 58 22 50 Z" fill="#00F0FF" opacity="0.85"/>
+                            </svg>
+                            <span class="absolute top-10 font-mono text-[9px] font-black text-cyber-magenta">REFLECTIVE</span>
+                        </div>`;
+                default:
+                    return `
+                        <div class="relative w-36 h-36 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <div class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyber-cyan to-cyber-magenta text-cyber-bg font-cyber font-black text-xs rotate-[-10deg] shadow-neon-combo">
+                                DOPE YA LIFE!
+                            </div>
+                        </div>`;
+            }
+        }
+
+        // 4. 渲染商品網格
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countEl = document.getElementById('product-count');
+
+            // 篩選分類與即時搜尋關鍵字
+            let filtered = products.filter(p => {
+                const matchesCategory = 
+                    currentCategory === 'all' || 
+                    p.category === currentCategory ||
+                    (currentCategory === 'limited' && p.isLimited);
+
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch = 
+                    q === '' || 
+                    p.name.toLowerCase().includes(q) ||
+                    p.categoryLabel.toLowerCase().includes(q) ||
+                    p.badge.toLowerCase().includes(q) ||
+                    p.description.toLowerCase().includes(q);
+
+                return matchesCategory && matchesSearch;
+            });
+
+            // 價格排序
+            if (currentSort === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            countEl.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                // 徽章樣式對應
+                let badgeClass = 'bg-cyber-cyan text-cyber-bg shadow-neon-cyan';
+                if (product.badgeType === 'magenta') {
+                    badgeClass = 'bg-cyber-magenta text-white shadow-neon-magenta';
+                } else if (product.badgeType === 'purple') {
+                    badgeClass = 'bg-cyber-purple text-white border border-cyber-cyan/50';
+                }
+
+                return `
+                    <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5">
+                        <div>
+                            <!-- 商品視覺區塊 (點擊開啟詳情 Modal) -->
+                            <div onclick="openProductModal(${product.id})" class="relative h-56 bg-gradient-to-b from-[#170F36] to-[#090517] flex items-center justify-center cursor-pointer overflow-hidden border-b border-cyber-cyan/20">
+                                <!-- 狀態標籤 (限量/新品/熱銷) -->
+                                <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg ${badgeClass} text-[11px] font-black tracking-wider">
+                                    ${product.badge}
+                                </span>
+
+                                <!-- 規格提示 -->
+                                <span class="absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-cyber-bg/90 border border-cyber-cyan/40 text-cyber-cyan font-mono text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
+                                    [CLICK FOR SPECS]
+                                </span>
+
+                                ${getProductArtwork(product)}
+                            </div>
+
+                            <!-- 商品標題與分類 -->
+                            <div class="p-5">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-xs font-mono font-bold text-cyber-cyan">${product.categoryLabel}</span>
+                                    ${product.hasSizes ? `<span class="text-[11px] font-mono text-slate-400">S / M / L / XL</span>` : `<span class="text-[11px] font-mono text-slate-500">ONE SIZE</span>`}
+                                </div>
+                                <h3 onclick="openProductModal(${product.id})" class="text-base font-bold text-white group-hover:text-cyber-cyan transition-colors line-clamp-2 cursor-pointer min-h-[48px]">
+                                    ${product.name}
+                                </h3>
+                            </div>
+                        </div>
+
+                        <!-- 價格與加入購物車 -->
+                        <div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-cyber text-lg sm:text-xl font-black text-white">NT$${product.price.toLocaleString()}</span>
+                                ${product.originalPrice ? `<span class="text-xs font-mono text-slate-500 line-through block sm:inline sm:ml-1.5">NT$${product.originalPrice.toLocaleString()}</span>` : ''}
+                            </div>
+
+                            <button onclick="quickAddToCart(${product.id})" 
+                                class="px-3.5 py-2.5 rounded-xl bg-cyber-cyan/15 hover:bg-cyber-cyan border border-cyber-cyan/50 text-cyber-cyan hover:text-cyber-bg font-black text-xs flex items-center gap-1.5 transition-all shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                                </svg>
+                                <span>加入購物車</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 5. 商品詳情 Modal 操作
+        let modalSelectedSize = '';
+        let modalQuantity = 1;
+
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            modalSelectedSize = product.sizes[0];
+            modalQuantity = 1;
+
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <!-- 左側全息視覺展示 -->
+                <div class="bg-[#080514] border border-cyber-cyan/30 rounded-2xl h-64 sm:h-full min-h-[260px] flex flex-col items-center justify-center relative p-6 cyber-grid">
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-cyber-magenta text-white text-xs font-black shadow-neon-magenta">${product.badge}</span>
+                    <div class="scale-125">
+                        ${getProductArtwork(product)}
+                    </div>
+                </div>
+
+                <!-- 右側規格與加入購物車 -->
+                <div class="flex flex-col justify-between space-y-5">
+                    <div>
+                        <span class="text-xs font-mono font-bold text-cyber-cyan tracking-wider uppercase">// ${product.categoryLabel}</span>
+                        <h3 class="text-xl sm:text-2xl font-black text-white mt-1 leading-snug">${product.name}</h3>
+                        
+                        <div class="mt-3 flex items-baseline gap-3">
+                            <span class="font-cyber text-3xl font-black text-cyber-cyan drop-shadow-[0_0_8px_rgba(0,240,255,0.5)]">NT$${product.price.toLocaleString()}</span>
+                            ${product.originalPrice ? `<span class="text-sm font-mono text-slate-500 line-through">NT$${product.originalPrice.toLocaleString()}</span>` : ''}
+                        </div>
+
+                        <p class="text-sm text-slate-300 leading-relaxed mt-4 pb-4 border-b border-cyber-cyan/20">
+                            ${product.description}
+                        </p>
+
+                        <!-- 尺寸 / 規格選擇 -->
+                        <div class="mt-4">
+                            <label class="block text-xs font-mono font-bold text-cyber-cyan mb-2">SELECT SIZE / SPEC：</label>
+                            <div class="flex flex-wrap gap-2">
+                                ${product.sizes.map((size, idx) => `
+                                    <button type="button" onclick="selectModalSize('${size}', this)" 
+                                        class="size-option px-4 py-2 rounded-xl text-xs font-bold border transition ${idx === 0 ? 'bg-cyber-cyan border-cyber-cyan text-cyber-bg shadow-neon-cyan' : 'bg-cyber-bg border-cyber-cyan/30 text-slate-300 hover:border-cyber-cyan'}">
+                                        ${size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- 數量選擇 -->
+                        <div class="mt-4">
+                            <label class="block text-xs font-mono font-bold text-cyber-cyan mb-2">QUANTITY：</label>
+                            <div class="inline-flex items-center bg-cyber-bg border border-cyber-cyan/35 rounded-xl p-1">
+                                <button type="button" onclick="updateModalQty(-1)" class="w-9 h-9 rounded-lg hover:bg-cyber-cyan/20 text-cyber-cyan font-bold flex items-center justify-center transition">-</button>
+                                <span id="modal-qty-display" class="w-12 text-center font-mono font-bold text-white text-sm">1</span>
+                                <button type="button" onclick="updateModalQty(1)" class="w-9 h-9 rounded-lg hover:bg-cyber-cyan/20 text-cyber-cyan font-bold flex items-center justify-center transition">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="button" onclick="addFromModal(${product.id})" 
+                            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyber-magenta to-cyber-purple hover:from-cyber-cyan hover:to-blue-500 text-white hover:text-cyber-bg font-black text-sm tracking-wider shadow-neon-magenta transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                            <span>加入裝備補給艙 ADD TO CART</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectModalSize(size, btnEl) {
+            modalSelectedSize = size;
+            document.querySelectorAll('.size-option').forEach(btn => {
+                btn.classList.remove('bg-cyber-cyan', 'border-cyber-cyan', 'text-cyber-bg', 'shadow-neon-cyan');
+                btn.classList.add('bg-cyber-bg', 'border-cyber-cyan/30', 'text-slate-300');
+            });
+            btnEl.classList.remove('bg-cyber-bg', 'border-cyber-cyan/30', 'text-slate-300');
+            btnEl.classList.add('bg-cyber-cyan', 'border-cyber-cyan', 'text-cyber-bg', 'shadow-neon-cyan');
+        }
+
+        function updateModalQty(delta) {
+            modalQuantity = Math.max(1, modalQuantity + delta);
+            document.getElementById('modal-qty-display').textContent = modalQuantity;
+        }
+
+        function addFromModal(productId) {
+            addToCart(productId, modalSelectedSize, modalQuantity);
+            closeProductModal();
+        }
+
+        // 6. 購物車邏輯與側邊欄渲染
+        function quickAddToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const defaultSize = product.hasSizes ? 'L' : product.sizes[0];
+            addToCart(productId, defaultSize, 1);
+        }
+
+        function addToCart(productId, size, quantity) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIndex = cart.findIndex(item => item.productId === productId && item.size === size);
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += quantity;
+            } else {
+                cart.push({ productId, size, quantity });
+            }
+
+            updateCartUI();
+            showToast(`⚡ 已裝載「${product.name} (${size})」至購物車`);
+        }
+
+        function changeCartItemQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const drawerCount = document.getElementById('drawer-cart-count');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const shippingFeeEl = document.getElementById('cart-shipping-fee');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            let totalItems = 0;
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const product = products.find(p => p.id === item.productId);
+                if (product) {
+                    totalItems += item.quantity;
+                    subtotal += product.price * item.quantity;
+                }
+            });
+
+            badge.textContent = totalItems;
+            drawerCount.textContent = `${totalItems} ITEMS`;
+
+            // 更新滿 NT$1,500 免運進度條
+            const shippingMsg = document.getElementById('shipping-msg');
+            const shippingPercentEl = document.getElementById('shipping-percent');
+            const shippingBar = document.getElementById('shipping-bar');
+            
+            const progress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+            shippingBar.style.width = `${progress}%`;
+            shippingPercentEl.textContent = `${progress}%`;
+
+            const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+            const currentShippingFee = subtotal === 0 ? 0 : (isFreeShipping ? 0 : SHIPPING_FEE);
+
+            if (subtotal === 0) {
+                shippingMsg.innerHTML = `全館消費滿 <span class="text-cyber-cyan font-bold">NT$${FREE_SHIPPING_THRESHOLD.toLocaleString()}</span> 享免運傳送！`;
+            } else if (isFreeShipping) {
+                shippingMsg.innerHTML = `<span class="text-cyber-cyan font-bold">⚡ UNLOCKED! 已達標全館免運費優惠！</span>`;
+            } else {
+                const diff = FREE_SHIPPING_THRESHOLD - subtotal;
+                shippingMsg.innerHTML = `再消費 <span class="text-cyber-magenta font-bold">NT$${diff.toLocaleString()}</span> 即可解鎖免運傳送！`;
+            }
+
+            // 渲染購物車清單
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-cyber-surface border border-cyber-cyan/30 text-cyber-cyan flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-white font-bold text-base">補給艙目前為空</p>
+                        <p class="text-slate-400 text-xs mt-1 mb-6">快去挑選賽博電音祭周邊與限量黑膠吧！</p>
+                        <button onclick="closeCart()" class="px-6 py-2.5 rounded-xl bg-cyber-cyan text-cyber-bg font-black text-xs shadow-neon-cyan transition">
+                            探索裝備庫
+                        </button>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = cart.map((item, idx) => {
+                    const product = products.find(p => p.id === item.productId);
+                    return `
+                        <div class="glass-card rounded-2xl p-3.5 flex gap-3.5 items-center">
+                            <div class="w-16 h-16 rounded-xl bg-cyber-bg border border-cyber-cyan/25 flex items-center justify-center shrink-0 overflow-hidden">
+                                <div class="scale-50">${getProductArtwork(product)}</div>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-sm font-bold text-white truncate">${product.name}</h4>
+                                <p class="text-xs font-mono text-cyber-cyan mt-0.5">SPEC: ${item.size}</p>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="font-cyber font-bold text-cyber-magenta text-sm">NT$${(product.price * item.quantity).toLocaleString()}</span>
+                                    
+                                    <!-- 數量加減 -->
+                                    <div class="flex items-center bg-cyber-bg border border-cyber-cyan/30 rounded-lg">
+                                        <button onclick="changeCartItemQty(${idx}, -1)" class="w-7 h-7 text-cyber-cyan hover:bg-cyber-cyan/15 font-bold text-xs">-</button>
+                                        <span class="w-7 text-center font-mono text-xs font-bold text-white">${item.quantity}</span>
+                                        <button onclick="changeCartItemQty(${idx}, 1)" class="w-7 h-7 text-cyber-cyan hover:bg-cyber-cyan/15 font-bold text-xs">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="removeCartItem(${idx})" class="p-1.5 text-slate-400 hover:text-cyber-magenta transition" aria-label="刪除商品">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const finalTotal = subtotal + currentShippingFee;
+            subtotalEl.textContent = `NT$${subtotal.toLocaleString()}`;
+            shippingFeeEl.textContent = subtotal === 0 ? 'NT$0' : (isFreeShipping ? 'FREE (NT$0)' : `NT$${SHIPPING_FEE}`);
+            totalEl.textContent = `NT$${finalTotal.toLocaleString()}`;
+            document.getElementById('checkout-modal-total').textContent = `NT$${finalTotal.toLocaleString()}`;
+        }
+
+        function openCart() {
+            document.getElementById('cart-overlay').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-overlay').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+        }
+
+        // 7. 結帳模擬
+        function openCheckoutModal() {
+            closeCart();
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+            document.getElementById('checkout-success-view').classList.add('hidden');
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function finishOrderAndClose() {
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+        }
+
+        // 8. 篩選控制與事件監聽
+        function selectNavCategory(cat) {
+            currentCategory = cat;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap bg-cyber-cyan text-cyber-bg shadow-neon-cyan transition';
+                } else if (btn.dataset.cat === 'limited') {
+                    btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap bg-cyber-bg/70 border border-cyber-magenta/40 text-cyber-magenta hover:bg-cyber-magenta hover:text-white transition';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap bg-cyber-bg/70 border border-cyber-cyan/25 text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan transition';
+                }
+            });
+
+            renderProducts();
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            searchQuery = '';
+            currentSort = 'featured';
+            document.getElementById('desktop-search').value = '';
+            document.getElementById('mobile-search').value = '';
+            document.getElementById('sort-select').value = 'featured';
+            selectNavCategory('all');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-nav-drawer').classList.toggle('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-cyber-surface/95 backdrop-blur-md border border-cyber-cyan text-white px-4 py-3 rounded-xl shadow-neon-cyan flex items-center gap-2.5 text-xs sm:text-sm font-bold transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <span class="w-2.5 h-2.5 rounded-full bg-cyber-magenta animate-ping shrink-0"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectNavCategory(btn.dataset.cat);
+                });
+            });
+
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderProducts();
+            });
+
+            const handleSearch = (e) => {
+                searchQuery = e.target.value;
+                document.getElementById('desktop-search').value = searchQuery;
+                document.getElementById('mobile-search').value = searchQuery;
+                renderProducts();
+            };
+            document.getElementById('desktop-search').addEventListener('input', handleSearch);
+            document.getElementById('mobile-search').addEventListener('input', handleSearch);
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+            document.getElementById('mobile-search-toggle').addEventListener('click', () => {
+                document.getElementById('mobile-search-bar').classList.toggle('hidden');
+            });
+
+            document.getElementById('open-cart-btn').addEventListener('click', openCart);
+
+            document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const randomNum = Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('order-number').textContent = `#RAVE-${randomNum}`;
+                document.getElementById('checkout-form-view').classList.add('hidden');
+                document.getElementById('checkout-success-view').classList.remove('hidden');
+            });
+
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                e.target.reset();
+                showToast('⚡ 訊號連線成功！首購折扣碼【CYBER100】已發送！');
+            });
+        });
+    </script>
+</body>
+</html>
